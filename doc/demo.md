@@ -6,7 +6,7 @@
 |------|------|
 | **题材** | 修仙、养成、宗门模拟 |
 | **目标** | 低美术成本、高叙事逻辑、数值驱动的轻量级 SLG |
-| **工具链** | Cocos Creator 3.8.7 + Claude Code (逻辑) + Minimax 2.7 (文本/文案) + Cocos MCP (场景操作) |
+| **工具链** | Cocos Creator 3.8.7 + Claude Code (逻辑) + Minimax 2.7 (文本/文案/图片效果审核) + Cocos MCP (场景操作) + 图片生成mcp + 图片处理mcp |
 
 ---
 

@@ -10,7 +10,16 @@
       "mcp__cocos-creator__cocos_component",
       "mcp__cocos-creator__cocos_capture",
       "mcp__image_gen__list_assets",
-      "mcp__MiniMax__understand_image"
+      "mcp__MiniMax__understand_image",
+      "Bash(node -e \"const {GameManager} = require\\('./assets/scripts/core/GameManager'\\); console.log\\(GameManager.getInstance\\(\\) ? 'OK' : 'FAIL'\\)\")",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(npx ts-node *)",
+      "mcp__cocos-creator__cocos_knowledge",
+      "mcp__cocos-creator__cocos_label",
+      "mcp__image_process__remove_background",
+      "mcp__cocos-creator__cocos_editor",
+      "mcp__cocos-creator__cocos_prefab"
     ]
   },
   "enableAllProjectMcpServers": true,

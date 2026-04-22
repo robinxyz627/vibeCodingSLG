@@ -1,0 +1,37 @@
+{
+  "quests": [
+    {
+      "id": "quest_001",
+      "name": "采集灵草",
+      "description": "前往山脚采集灵草",
+      "staminaCost": 10,
+      "stoneCost": 0,
+      "expReward": 20,
+      "stoneReward": 5,
+      "successRate": 0.8,
+      "minLevel": 1
+    },
+    {
+      "id": "quest_002",
+      "name": "挑战野猪",
+      "description": "后山有野猪作乱",
+      "staminaCost": 20,
+      "stoneCost": 0,
+      "expReward": 50,
+      "stoneReward": 15,
+      "successRate": 0.7,
+      "minLevel": 1
+    },
+    {
+      "id": "quest_003",
+      "name": "宗门任务",
+      "description": "完成宗门委托",
+      "staminaCost": 30,
+      "stoneCost": 10,
+      "expReward": 100,
+      "stoneReward": 30,
+      "successRate": 0.6,
+      "minLevel": 2
+    }
+  ]
+}

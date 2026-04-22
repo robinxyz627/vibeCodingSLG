@@ -1,0 +1,16 @@
+{
+  "chapters": {
+    "chapter1": [
+      { "id": "node_001", "character": "老者", "expression": "normal", "text": "少年，你终于来了。", "next": "node_002" },
+      { "id": "node_002", "character": "老者", "expression": "smile", "text": "我看你根骨不错，可愿拜入我门下？", "next": "node_003" },
+      { "id": "node_003", "character": "老者", "expression": "normal", "text": "修仙之路漫漫，但你有缘踏入此门。", "options": [
+        { "text": "弟子愿意", "next": "node_004a" },
+        { "text": "容我考虑", "next": "node_004b" }
+      ]},
+      { "id": "node_004a", "character": "老者", "expression": "happy", "text": "好！从今日起，你便是我青云宗弟子。", "next": "node_005" },
+      { "id": "node_004b", "character": "老者", "expression": "normal", "text": "也好，三日内给我答复便是。", "next": "node_end" },
+      { "id": "node_005", "character": "老者", "expression": "normal", "text": "这是你的入门物资，拿去吧。", "next": "node_end" },
+      { "id": "node_end", "character": "旁白", "expression": "normal", "text": "第一章完。" }
+    ]
+  }
+}

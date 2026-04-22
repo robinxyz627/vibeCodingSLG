@@ -1,7 +1,13 @@
 {
-  "name": "vibeCodingSLG",
-  "uuid": "b3c38e31-c0ec-478b-a639-f3be0fec417b",
-  "creator": {
-    "version": "3.8.7"
+  "name": "xianxia-slg",
+  "version": "1.0.0",
+  "description": "仙侠SLG + VN 游戏",
+  "scripts": {
+    "cli": "ts-node --project tsconfig.cli.json assets/scripts/cli/debug-cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.39",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
   }
 }
