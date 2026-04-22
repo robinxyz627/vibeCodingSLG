@@ -239,6 +239,17 @@ export class DialogueUI extends Component {
         if (this.optionsContainer) {
             this.optionsContainer.active = false;
         }
+
+        // 选择后重置等待状态
+        this.isWaitingForChoice = false;
+
+        // 选择后立即显示当前节点内容（node_004b 或 node_005）
+        if (this.dialogueEngine) {
+            const nextNode = this.dialogueEngine.step();
+            if (!nextNode) {
+                this.node.emit('dialogueEnd');
+            }
+        }
     }
 
     onContinue() {

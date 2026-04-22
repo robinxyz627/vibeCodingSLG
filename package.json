@@ -9,5 +9,9 @@
     "@types/node": "^20.19.39",
     "ts-node": "^10.9.0",
     "typescript": "^5.0.0"
-  }
+  },
+  "creator": {
+    "version": "3.8.7"
+  },
+  "uuid": "54bfd92c-f404-438c-9f11-e4cb0c737d6b"
 }

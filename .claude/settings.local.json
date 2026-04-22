@@ -19,7 +19,9 @@
       "mcp__cocos-creator__cocos_label",
       "mcp__image_process__remove_background",
       "mcp__cocos-creator__cocos_editor",
-      "mcp__cocos-creator__cocos_prefab"
+      "mcp__cocos-creator__cocos_prefab",
+      "mcp__image_gen__generate_batch",
+      "mcp__image_process__get_image_info"
     ]
   },
   "enableAllProjectMcpServers": true,
