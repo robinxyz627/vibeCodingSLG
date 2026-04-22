@@ -1,0 +1,9 @@
+{
+  "port": 2789,
+  "autoStart": true,
+  "enableDebugLog": false,
+  "allowedOrigins": [
+    "*"
+  ],
+  "maxConnections": 10
+}

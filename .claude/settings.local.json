@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude mcp *)",
+      "mcp__image_gen__generate_sprite",
+      "mcp__cocos-creator__cocos_scene",
+      "mcp__cocos-creator__cocos_asset",
+      "mcp__cocos-creator__cocos_builder",
+      "mcp__cocos-creator__cocos_node",
+      "mcp__cocos-creator__cocos_component",
+      "mcp__cocos-creator__cocos_capture",
+      "mcp__image_gen__list_assets",
+      "mcp__MiniMax__understand_image"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "cocos-creator"
+  ]
+}

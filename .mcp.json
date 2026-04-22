@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "cocos-creator": {
+      "type": "http",
+      "url": "http://127.0.0.1:2789/mcp"
+    },
+    "image_gen": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "python",
+        "G:\\cocos_project\\vibeCodingSLG\\mcp\\image_gen_mcp.py"
+      ]
+    },
+    "image_process": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "python",
+        "G:\\cocos_project\\vibeCodingSLG\\mcp\\image_process_mcp.py"
+      ]
+    }
+  }
+}
