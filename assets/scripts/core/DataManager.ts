@@ -37,34 +37,73 @@ export class DataManager {
         id: 'quest_001',
         name: '采集灵草',
         description: '前往山脚采集灵草',
+        type: 'daily',
         staminaCost: 10,
         stoneCost: 0,
-        expReward: 20,
-        stoneReward: 5,
-        successRate: 0.8,
-        minLevel: 1
+        minLevel: 1,
+        rewards: [
+          { type: 'stone', count: 50 },
+          { type: 'herb', count: 3 }
+        ],
+        successRate: 1.0
       },
       {
         id: 'quest_002',
         name: '挑战野猪',
-        description: '后山有野猪作乱',
+        description: '后山有野猪作乱，去教训它一顿',
+        type: 'daily',
         staminaCost: 20,
         stoneCost: 0,
-        expReward: 50,
-        stoneReward: 15,
-        successRate: 0.7,
-        minLevel: 1
+        minLevel: 1,
+        rewards: [
+          { type: 'stone', count: 100 },
+          { type: 'herb', count: 5 }
+        ],
+        successRate: 0.9
       },
       {
         id: 'quest_003',
-        name: '宗门任务',
-        description: '完成宗门委托',
+        name: '宗门委托',
+        description: '完成宗门发布的委托任务',
+        type: 'daily',
         staminaCost: 30,
-        stoneCost: 10,
-        expReward: 100,
-        stoneReward: 30,
-        successRate: 0.6,
-        minLevel: 2
+        stoneCost: 20,
+        minLevel: 2,
+        rewards: [
+          { type: 'stone', count: 200 },
+          { type: 'herb', count: 10 },
+          { type: 'pet_egg', count: 1 }
+        ],
+        successRate: 0.8
+      },
+      {
+        id: 'quest_004',
+        name: '妖兽森林',
+        description: '深入妖兽森林探索',
+        type: 'daily',
+        staminaCost: 50,
+        stoneCost: 50,
+        minLevel: 5,
+        rewards: [
+          { type: 'stone', count: 500 },
+          { type: 'herb', count: 20 },
+          { type: 'beast_pill', count: 2 }
+        ],
+        successRate: 0.7
+      },
+      {
+        id: 'quest_005',
+        name: '炼制丹药',
+        description: '为宗门炼制聚气丹',
+        type: 'daily',
+        staminaCost: 10,
+        stoneCost: 30,
+        minLevel: 3,
+        rewards: [
+          { type: 'stone', count: 150 },
+          { type: 'exp', count: 100 }
+        ],
+        successRate: 1.0
       }
     ];
   }

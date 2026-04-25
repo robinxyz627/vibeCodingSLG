@@ -214,15 +214,23 @@ export class GenderSelect extends Component {
     private onDialogueEnd() {
         console.log('对话结束');
         const parent = this.node.parent;
-        const dialogueBox = parent.getChildByName('DialogueBox');
-        if (dialogueBox) {
-            dialogueBox.destroy();
-        }
 
-        // 显示主界面状态栏
+        // 显示状态栏和菜单栏
         const statusBar = parent.getChildByName('StatusBar');
         if (statusBar) {
             statusBar.active = true;
+        }
+
+        const menuBar = parent.getChildByName('MenuBar');
+        if (menuBar) {
+            menuBar.active = true;
+        }
+
+        // 立即隐藏对话框（不等延迟销毁）
+        const dialogueBox = parent.getChildByName('DialogueBox');
+        if (dialogueBox) {
+            dialogueBox.active = false;
+            dialogueBox.destroy();
         }
     }
 }

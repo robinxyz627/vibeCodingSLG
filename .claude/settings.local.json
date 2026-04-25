@@ -21,7 +21,12 @@
       "mcp__cocos-creator__cocos_editor",
       "mcp__cocos-creator__cocos_prefab",
       "mcp__image_gen__generate_batch",
-      "mcp__image_process__get_image_info"
+      "mcp__image_process__get_image_info",
+      "mcp__cocos-creator__cocos_composite",
+      "mcp__cocos-creator__cocos_template",
+      "mcp__image_process__convert_format",
+      "mcp__image_process__resize_image",
+      "mcp__cocos-creator__cocos_validate"
     ]
   },
   "enableAllProjectMcpServers": true,

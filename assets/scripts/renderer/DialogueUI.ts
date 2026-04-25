@@ -1,4 +1,4 @@
-import { _decorator, Component, Node, Label, Sprite, Color, SpriteFrame, resources, instantiate, Prefab } from 'cc';
+import { _decorator, Component, Node, Label, Sprite, Color, SpriteFrame, resources, instantiate, Prefab, LabelOutline } from 'cc';
 import { DialogueEngine, DialogueNode, DialogueOption } from '../core/DialogueEngine';
 import { GameManager } from '../core/GameManager';
 import { CHARACTER_SPRITE_PATHS, OPTION_BUTTON_PREFAB_PATH } from '../config/GameConfig';
@@ -58,8 +58,12 @@ export class DialogueUI extends Component {
     }
 
     onDestroy() {
-        if (this.dialoguePanel) {
-            this.dialoguePanel.off(Node.EventType.TOUCH_END, this.onPanelTouched, this);
+        try {
+            if (this.dialoguePanel && this.dialoguePanel.isValid) {
+                this.dialoguePanel.off(Node.EventType.TOUCH_END, this.onPanelTouched, this);
+            }
+        } catch (e) {
+            console.warn('DialogueUI onDestroy error:', e);
         }
     }
 
@@ -194,6 +198,8 @@ export class DialogueUI extends Component {
     }
 
     private onTypingComplete() {
+        this.isTyping = false;
+
         if (this.isWaitingForChoice) {
             return;
         }
@@ -219,10 +225,21 @@ export class DialogueUI extends Component {
             optNode.parent = this.optionsContainer!;
             optNode.active = true;
 
-            // 设置选项文本
-            const label = optNode.getChildByName('Label')?.getComponent(Label);
+            // 设置选项文本并添加描边增强可读性
+            const labelNode = optNode.getChildByName('Label');
+            const label = labelNode?.getComponent(Label);
             if (label) {
                 label.string = `${index + 1}. ${opt.text}`;
+                label.fontSize = 28;
+                label.lineHeight = 40;
+                label.isBold = true;
+                // 添加描边效果
+                // 使用 Label 的 outline 属性设置描边
+                if (label) {
+                    label.enableOutline = true;
+                    label.outlineColor = new Color(0, 0, 0, 255);
+                    label.outlineWidth = 3;
+                }
             }
 
             // 监听触摸事件
@@ -261,6 +278,14 @@ export class DialogueUI extends Component {
                 label.string = this.currentText;
             }
             this.onTypingComplete();
+            // 打字完成且没有选项时，立即继续
+            if (!this.isWaitingForChoice) {
+                this.dialogueEngine?.continue();
+                const nextNode = this.dialogueEngine?.step();
+                if (!nextNode) {
+                    this.node.emit('dialogueEnd');
+                }
+            }
             return;
         }
 

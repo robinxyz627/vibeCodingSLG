@@ -1,19 +1,23 @@
+export interface QuestReward {
+  type: 'stone' | 'herb' | 'pet_egg' | 'beast_pill' | 'exp';
+  count: number;
+}
+
 export interface QuestConfig {
   id: string;
   name: string;
   description: string;
+  type: 'daily' | 'achievement';
   staminaCost: number;
   stoneCost: number;
-  expReward: number;
-  stoneReward: number;
-  successRate: number;
   minLevel: number;
+  rewards: QuestReward[];
+  successRate: number;
 }
 
 export interface QuestResult {
   success: boolean;
-  expGained: number;
-  stoneGained: number;
+  rewards: QuestReward[];
   message: string;
 }
 
@@ -42,20 +46,20 @@ export class QuestEngine {
     const quest = quests.find(q => q.id === questId);
 
     if (!quest) {
-      return { success: false, expGained: 0, stoneGained: 0, message: '任务不存在' };
+      return { success: false, rewards: [], message: '任务不存在' };
     }
 
     if (player.level < quest.minLevel) {
-      return { success: false, expGained: 0, stoneGained: 0, message: '境界不足' };
+      return { success: false, rewards: [], message: '境界不足' };
     }
 
     if (!player.consumeStamina(quest.staminaCost)) {
-      return { success: false, expGained: 0, stoneGained: 0, message: '精力不足' };
+      return { success: false, rewards: [], message: '精力不足' };
     }
 
     if (quest.stoneCost > 0 && player.stone < quest.stoneCost) {
       player.restoreStamina(quest.staminaCost);
-      return { success: false, expGained: 0, stoneGained: 0, message: '灵石不足' };
+      return { success: false, rewards: [], message: '灵石不足' };
     }
 
     if (quest.stoneCost > 0) {
@@ -66,17 +70,49 @@ export class QuestEngine {
     const success = Math.random() < successRate;
 
     if (success) {
-      const result = player.addExp(quest.expReward);
-      player.stone += quest.stoneReward;
+      const earnedRewards: QuestReward[] = [];
 
-      let message = `任务成功！获得${quest.expReward}经验，${quest.stoneReward}灵石`;
-      if (result.leveledUp) {
-        message += ` 境界突破至${result.newLevel}级！`;
+      for (const reward of quest.rewards) {
+        switch (reward.type) {
+          case 'stone':
+            player.stone += reward.count;
+            break;
+          case 'exp':
+            player.addExp(reward.count);
+            break;
+          case 'herb':
+            player.herbs += reward.count;
+            break;
+          case 'pet_egg':
+            player.petEggs += reward.count;
+            break;
+          case 'beast_pill':
+            player.beastPills += reward.count;
+            break;
+        }
+        earnedRewards.push({ type: reward.type, count: reward.count });
       }
 
-      return { success: true, expGained: quest.expReward, stoneGained: quest.stoneReward, message };
+      let message = `任务成功！获得${this.formatRewards(earnedRewards)}`;
+
+      return { success: true, rewards: earnedRewards, message };
     } else {
-      return { success: false, expGained: 0, stoneGained: 0, message: '任务失败，未获得奖励' };
+      return { success: false, rewards: [], message: '任务失败，未获得奖励' };
     }
+  }
+
+  private formatRewards(rewards: QuestReward[]): string {
+    return rewards.map(r => `${r.count}个${this.getRewardName(r.type)}`).join('、');
+  }
+
+  private getRewardName(type: string): string {
+    const names: Record<string, string> = {
+      stone: '灵石',
+      herb: '灵草',
+      pet_egg: '灵兽蛋',
+      beast_pill: '灵兽丹',
+      exp: '修为'
+    };
+    return names[type] || type;
   }
 }
