@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "id": "shop_stamina_30",
+      "name": "小瓶聚气散",
+      "description": "恢复30点精力",
+      "price": 100,
+      "reward": { "type": "stamina", "count": 30 },
+      "unlockLevel": 1,
+      "dailyLimit": 5,
+      "icon": "item_stamina"
+    },
+    {
+      "id": "shop_stamina_60",
+      "name": "大瓶聚气散",
+      "description": "恢复60点精力",
+      "price": 180,
+      "reward": { "type": "stamina", "count": 60 },
+      "unlockLevel": 3,
+      "dailyLimit": 3,
+      "icon": "item_stamina"
+    },
+    {
+      "id": "shop_herb_10",
+      "name": "灵草包",
+      "description": "获得10株灵草",
+      "price": 200,
+      "reward": { "type": "herb", "count": 10 },
+      "unlockLevel": 1,
+      "dailyLimit": 3,
+      "icon": "item_herb"
+    },
+    {
+      "id": "shop_herb_30",
+      "name": "灵草大包",
+      "description": "获得30株灵草",
+      "price": 500,
+      "reward": { "type": "herb", "count": 30 },
+      "unlockLevel": 5,
+      "dailyLimit": 2,
+      "icon": "item_herb"
+    },
+    {
+      "id": "shop_beast_egg",
+      "name": "灵兽蛋",
+      "description": "孵化后可获得灵兽",
+      "price": 500,
+      "reward": { "type": "pet_egg", "count": 1 },
+      "unlockLevel": 5,
+      "dailyLimit": 2,
+      "icon": "item_pet_egg"
+    },
+    {
+      "id": "shop_beast_pill_5",
+      "name": "灵兽丹包",
+      "description": "获得5颗灵兽丹",
+      "price": 300,
+      "reward": { "type": "beast_pill", "count": 5 },
+      "unlockLevel": 3,
+      "dailyLimit": 3,
+      "icon": "item_beast_pill"
+    },
+    {
+      "id": "shop_stone_500",
+      "name": "灵石袋",
+      "description": "直接获得500灵石（净赚300）",
+      "price": 200,
+      "reward": { "type": "stone", "count": 500 },
+      "unlockLevel": 2,
+      "dailyLimit": 3,
+      "icon": "item_stone"
+    }
+  ]
+}

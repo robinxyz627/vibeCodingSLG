@@ -1,0 +1,31 @@
+{
+  "recipes": [
+    {
+      "id": "recipe_juqi",
+      "name": "聚气丹",
+      "materials": { "herb": 5, "stone": 10 },
+      "successRate": 100,
+      "cultivationReward": 100,
+      "unlockLevel": 1,
+      "description": "入门丹药，增加少量修为"
+    },
+    {
+      "id": "recipe_ningshen",
+      "name": "凝神丹",
+      "materials": { "herb": 10, "stone": 20 },
+      "successRate": 90,
+      "cultivationReward": 300,
+      "unlockLevel": 2,
+      "description": "中级丹药，有一定失败风险"
+    },
+    {
+      "id": "recipe_zhuji",
+      "name": "筑基丹",
+      "materials": { "herb": 20, "stone": 50, "beastEgg": 1 },
+      "successRate": 70,
+      "cultivationReward": 1000,
+      "unlockLevel": 5,
+      "description": "突破筑基期的关键丹药，失败率较高"
+    }
+  ]
+}

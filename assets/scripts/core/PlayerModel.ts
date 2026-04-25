@@ -16,13 +16,17 @@ export class PlayerModel extends EventTarget {
   gender: string = 'male';
 
   // 资源
-  herbs: number = 0;       // 灵草（炼丹材料）
-  petEggs: number = 0;     // 灵兽蛋
-  beastPills: number = 0;  // 灵兽丹
+  herbs: number = 0;
+  petEggs: number = 0;
+  beastPills: number = 0;
 
   // 修炼场
-  cultivationLevel: number = 1;  // 修炼场等级
-  lastLoginTime: number = Date.now();  // 上次登录时间（用于离线挂机）
+  cultivationLevel: number = 1;
+  lastLoginTime: number = Date.now();
+
+  // 每日记录（用于重置计数）
+  dailyShopPurchases: Record<string, number> = {};  // itemId → 今日已购次数
+  dailyResetDate: string = new Date().toDateString();
 
   private levels: LevelConfig[] = [
     { id: 1, name: '练气期', expThreshold: 0 },
@@ -32,7 +36,6 @@ export class PlayerModel extends EventTarget {
     { id: 5, name: '化神期', expThreshold: 5000 }
   ];
 
-  // 修炼场配置
   private cultivationConfig: { cost: number; expPerSecond: number }[] = [
     { cost: 100, expPerSecond: 1 },
     { cost: 200, expPerSecond: 2 },
@@ -45,6 +48,46 @@ export class PlayerModel extends EventTarget {
     { cost: 100000, expPerSecond: 256 },
     { cost: 200000, expPerSecond: 512 }
   ];
+
+  // ==================== 资源增减方法（会触发事件） ====================
+
+  addStone(amount: number): void {
+    this.stone += amount;
+    this.emit('stoneChanged', this.stone);
+  }
+
+  deductStone(amount: number): boolean {
+    if (this.stone >= amount) {
+      this.stone -= amount;
+      this.emit('stoneChanged', this.stone);
+      return true;
+    }
+    return false;
+  }
+
+  addHerbs(amount: number): void {
+    this.herbs += amount;
+    this.emit('herbChanged', this.herbs);
+  }
+
+  deductHerbs(amount: number): boolean {
+    if (this.herbs >= amount) {
+      this.herbs -= amount;
+      this.emit('herbChanged', this.herbs);
+      return true;
+    }
+    return false;
+  }
+
+  addPetEggs(amount: number): void {
+    this.petEggs += amount;
+    this.emit('petEggChanged', this.petEggs);
+  }
+
+  addBeastPills(amount: number): void {
+    this.beastPills += amount;
+    this.emit('beastPillChanged', this.beastPills);
+  }
 
   addExp(amount: number): { leveledUp: boolean; newLevel?: number } {
     this.exp += amount;
@@ -63,11 +106,6 @@ export class PlayerModel extends EventTarget {
     return result;
   }
 
-  private canLevelUp(): boolean {
-    const nextLevel = this.levels.find(l => l.id === this.level + 1);
-    return nextLevel !== undefined && this.exp >= nextLevel.expThreshold;
-  }
-
   consumeStamina(amount: number): boolean {
     if (this.stamina >= amount) {
       this.stamina -= amount;
@@ -82,6 +120,8 @@ export class PlayerModel extends EventTarget {
     this.emit('staminaChanged', this.stamina);
   }
 
+  // ==================== 查询方法 ====================
+
   getLevelName(): string {
     const level = this.levels.find(l => l.id === this.level);
     return level ? level.name : '凡人';
@@ -92,20 +132,28 @@ export class PlayerModel extends EventTarget {
     return nextLevel ? nextLevel.expThreshold : 999999;
   }
 
-  // 修炼场升级
+  getExpProgress(): number {
+    const nextThreshold = this.getExpForNextLevel();
+    if (nextThreshold === 0 || nextThreshold === 999999) return 1;
+    return Math.min(1, this.exp / nextThreshold);
+  }
+
+  // ==================== 修炼场 ====================
+
   upgradeCultivation(): { success: boolean; message: string } {
-    const config = this.cultivationConfig[this.cultivationLevel];
-    if (!config) {
+    const index = this.cultivationLevel - 1;
+    const config = this.cultivationConfig[index];
+
+    if (index >= this.cultivationConfig.length - 1) {
       return { success: false, message: '修炼场已满级' };
     }
 
-    if (this.stone < config.cost) {
+    if (!this.deductStone(config.cost)) {
       return { success: false, message: '灵石不足' };
     }
 
-    this.stone -= config.cost;
     this.cultivationLevel++;
-    this.emit('stoneChanged', this.stone);
+    this.emit('cultivationUpgraded', this.cultivationLevel);
 
     return { success: true, message: `修炼场升级成功！当前等级${this.cultivationLevel}` };
   }
@@ -122,32 +170,59 @@ export class PlayerModel extends EventTarget {
     };
   }
 
-  // 计算离线收益
+  // ==================== 离线收益 ====================
+
   calculateOfflineEarnings(): number {
     const now = Date.now();
     const elapsedSeconds = Math.floor((now - this.lastLoginTime) / 1000);
-    const maxSeconds = 24 * 60 * 60; // 最多24小时
+    const maxSeconds = 24 * 60 * 60;
     const cappedSeconds = Math.min(elapsedSeconds, maxSeconds);
 
     const config = this.cultivationConfig[this.cultivationLevel - 1];
     const expPerSecond = config?.expPerSecond || 1;
 
-    return cappedSeconds * expPerSecond;
+    return Math.floor(cappedSeconds * expPerSecond);
   }
 
-  // 领取离线收益
   claimOfflineEarnings(): { exp: number; message: string } {
     const exp = this.calculateOfflineEarnings();
     if (exp > 0) {
       this.addExp(exp);
       this.lastLoginTime = Date.now();
-      return { exp, message: `获得${exp}修为` };
+      return { exp, message: `离线修炼获得${exp}修为` };
     }
+    this.lastLoginTime = Date.now();
     return { exp: 0, message: '无离线收益' };
   }
 
-  // 更新登录时间（每次登录调用）
   updateLoginTime(): void {
     this.lastLoginTime = Date.now();
+  }
+
+  // ==================== 每日重置 ====================
+
+  checkDailyReset(): boolean {
+    const today = new Date().toDateString();
+    if (this.dailyResetDate !== today) {
+      this.dailyResetDate = today;
+      this.dailyShopPurchases = {};
+      return true;
+    }
+    return false;
+  }
+
+  getShopDailyPurchases(itemId: string): number {
+    return this.dailyShopPurchases[itemId] || 0;
+  }
+
+  incrementShopPurchase(itemId: string): void {
+    this.dailyShopPurchases[itemId] = (this.dailyShopPurchases[itemId] || 0) + 1;
+  }
+
+  // ==================== 内部方法 ====================
+
+  private canLevelUp(): boolean {
+    const nextLevel = this.levels.find(l => l.id === this.level + 1);
+    return nextLevel !== undefined && this.exp >= nextLevel.expThreshold;
   }
 }

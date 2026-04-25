@@ -1,3 +1,6 @@
+import { DataManager } from './DataManager';
+import { PlayerModel } from './PlayerModel';
+
 export interface QuestReward {
   type: 'stone' | 'herb' | 'pet_egg' | 'beast_pill' | 'exp';
   count: number;
@@ -20,9 +23,6 @@ export interface QuestResult {
   rewards: QuestReward[];
   message: string;
 }
-
-import { DataManager } from './DataManager';
-import { PlayerModel } from './PlayerModel';
 
 export class QuestEngine {
   private dataManager: DataManager;
@@ -58,14 +58,20 @@ export class QuestEngine {
     }
 
     if (quest.stoneCost > 0 && player.stone < quest.stoneCost) {
+      // 精力已扣，先恢复
       player.restoreStamina(quest.staminaCost);
       return { success: false, rewards: [], message: '灵石不足' };
     }
 
+    // 扣除灵石
     if (quest.stoneCost > 0) {
-      player.stone -= quest.stoneCost;
+      if (!player.deductStone(quest.stoneCost)) {
+        player.restoreStamina(quest.staminaCost);
+        return { success: false, rewards: [], message: '灵石不足' };
+      }
     }
 
+    // 成功率判定
     const successRate = this.calculateSuccessRate(quest, player);
     const success = Math.random() < successRate;
 
@@ -75,27 +81,25 @@ export class QuestEngine {
       for (const reward of quest.rewards) {
         switch (reward.type) {
           case 'stone':
-            player.stone += reward.count;
+            player.addStone(reward.count);
             break;
           case 'exp':
             player.addExp(reward.count);
             break;
           case 'herb':
-            player.herbs += reward.count;
+            player.addHerbs(reward.count);
             break;
           case 'pet_egg':
-            player.petEggs += reward.count;
+            player.addPetEggs(reward.count);
             break;
           case 'beast_pill':
-            player.beastPills += reward.count;
+            player.addBeastPills(reward.count);
             break;
         }
         earnedRewards.push({ type: reward.type, count: reward.count });
       }
 
-      let message = `任务成功！获得${this.formatRewards(earnedRewards)}`;
-
-      return { success: true, rewards: earnedRewards, message };
+      return { success: true, rewards: earnedRewards, message: `任务成功！获得${this.formatRewards(earnedRewards)}` };
     } else {
       return { success: false, rewards: [], message: '任务失败，未获得奖励' };
     }
