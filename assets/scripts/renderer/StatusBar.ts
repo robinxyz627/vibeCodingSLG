@@ -60,7 +60,7 @@ export class StatusBar extends Component {
     if (this.levelLabel) {
       const label = this.levelLabel.getComponent(Label);
       if (label) {
-        label.string = `${player.getLevelName()}`;
+        label.string = `Lv.${player.level} ${player.getLevelName()}`;
       }
     }
 

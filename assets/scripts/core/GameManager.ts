@@ -56,6 +56,9 @@ export class GameManager {
     // 尝试加载存档
     this.load();
 
+    // 启动精力自动恢复
+    this.startStaminaRecovery();
+
     // 预加载立绘资源
     this.spriteManager.preload(() => {
       console.log('[GameManager] 角色立绘加载完成');

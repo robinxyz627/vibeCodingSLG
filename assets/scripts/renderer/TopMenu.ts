@@ -3,6 +3,7 @@ import { QuestPanel } from './QuestPanel';
 import { CultivationPanel } from './CultivationPanel';
 import { ShopPanel } from './ShopPanel';
 import { AlchemyPanel } from './AlchemyPanel';
+import { SettingsPanel } from './SettingsPanel';
 import { GameManager } from '../core/GameManager';
 
 const { ccclass, property } = _decorator;
@@ -14,11 +15,13 @@ export class TopMenu extends Component {
   private questPanelNode: Node | null = null;
   private shopPanelNode: Node | null = null;
   private alchemyPanelNode: Node | null = null;
+  private settingsPanelNode: Node | null = null;
 
   private cultivationLoading: boolean = false;
   private questLoading: boolean = false;
   private shopLoading: boolean = false;
   private alchemyLoading: boolean = false;
+  private settingsLoading: boolean = false;
 
   onLoad() {
     // 按钮点击事件在编辑器中配置
@@ -168,6 +171,35 @@ export class TopMenu extends Component {
   // ==================== 设置 ====================
 
   onSettingClick() {
-    console.log('[TopMenu] 设置 - 暂未实现');
+    console.log('[TopMenu] 设置');
+    if (this.settingsLoading) return;
+
+    if (this.settingsPanelNode && this.settingsPanelNode.isValid) {
+      this.settingsPanelNode.active = true;
+      const panel = this.settingsPanelNode.getComponent(SettingsPanel);
+      if (panel) panel.show();
+      return;
+    }
+
+    this.settingsLoading = true;
+    resources.load('prefabs/SettingsPanel', Prefab, (err, prefab) => {
+      this.settingsLoading = false;
+      if (err || !prefab) {
+        console.error('[TopMenu] 加载 SettingsPanel 失败', err);
+        return;
+      }
+      console.log('[TopMenu] SettingsPanel prefab loaded');
+      if (this.settingsPanelNode && this.settingsPanelNode.isValid) {
+        this.settingsPanelNode.active = true;
+        const panel = this.settingsPanelNode.getComponent(SettingsPanel);
+        if (panel) panel.show();
+        return;
+      }
+      this.settingsPanelNode = instantiate(prefab);
+      this.settingsPanelNode.parent = this.node.parent;
+      const panel = this.settingsPanelNode.getComponent(SettingsPanel);
+      if (panel) panel.show();
+      else console.error('[TopMenu] SettingsPanel component not found');
+    });
   }
 }
