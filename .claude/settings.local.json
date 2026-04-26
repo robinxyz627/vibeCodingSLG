@@ -26,7 +26,9 @@
       "mcp__cocos-creator__cocos_template",
       "mcp__image_process__convert_format",
       "mcp__image_process__resize_image",
-      "mcp__cocos-creator__cocos_validate"
+      "mcp__cocos-creator__cocos_validate",
+      "Bash(python C:/Users/robin/.claude/skills/post-to-xhs/scripts/cdp_publish.py check-login)",
+      "Bash(python:*)"
     ]
   },
   "enableAllProjectMcpServers": true,

@@ -1,3 +1,4 @@
+import { _decorator, Component } from 'cc';
 import { DataManager } from './DataManager';
 import { PlayerModel } from './PlayerModel';
 import { DialogueEngine } from './DialogueEngine';
@@ -40,8 +41,11 @@ export class GameManager {
   spriteManager: SpriteManager;
 
   private staminaTimer: any = null;
-  private readonly staminaRecoveryInterval = 300; // 每5分钟恢复1点精力（300秒）
+  private readonly staminaRecoveryInterval = 300;
   private readonly staminaPerTick = 1;
+
+  private cultivationTimer: any = null;
+  private readonly cultivationTickInterval = 1;
 
   private constructor() {
     console.log('Game Started');
@@ -58,6 +62,9 @@ export class GameManager {
 
     // 启动精力自动恢复
     this.startStaminaRecovery();
+
+    // 启动实时修炼（每秒增加修为）
+    this.startCultivation();
 
     // 预加载立绘资源
     this.spriteManager.preload(() => {
@@ -193,6 +200,32 @@ export class GameManager {
     }
   }
 
+  // ==================== 实时修炼系统 ====================
+
+  startCultivation(): void {
+    if (this.cultivationTimer) return;
+
+    const tickMs = this.cultivationTickInterval * 1000;
+    this.cultivationTimer = setInterval(() => {
+      const config = this.player.getCultivationConfig();
+      const expGain = config.currentExpPerSecond;
+      if (expGain > 0) {
+        this.player.addExp(expGain);
+        this.player.emit('cultivationTick', expGain);
+        this.save();
+      }
+    }, tickMs);
+
+    console.log(`[GameManager] 实时修炼已启动（每${this.cultivationTickInterval}秒结算）`);
+  }
+
+  stopCultivation(): void {
+    if (this.cultivationTimer) {
+      clearInterval(this.cultivationTimer);
+      this.cultivationTimer = null;
+    }
+  }
+
   // ==================== 退出时自动存档 ====================
 
   /** 游戏退出/暂停时调用 */
@@ -200,9 +233,9 @@ export class GameManager {
     this.player.updateLoginTime();
     this.save();
     this.stopStaminaRecovery();
+    this.stopCultivation();
   }
 
-  /** 游戏恢复时调用 */
   onGameResume(): void {
     const offlineExp = this.player.calculateOfflineEarnings();
     if (offlineExp > 0) {
@@ -212,5 +245,6 @@ export class GameManager {
     this.player.updateLoginTime();
     this.player.checkDailyReset();
     this.startStaminaRecovery();
+    this.startCultivation();
   }
 }
